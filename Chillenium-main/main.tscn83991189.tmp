@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://382d5jeu1mwv"]
+
+[ext_resource type="Script" uid="uid://k3nurw48ibrw" path="res://Scripts/game_master.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c7jdrhiybylvp" path="res://typer.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dav7euvxhcgr5" path="res://player_hand.tscn" id="3_lquwl"]
+
+[node name="GameMaster" type="Control" unique_id=1728959123]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h2yge")
+
+[node name="Typer" parent="." unique_id=1526118102 instance=ExtResource("2_1bvp3")]
+layout_mode = 1
+
+[node name="ConfidenceBar" type="ProgressBar" parent="." unique_id=936182303]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+show_percentage = false
+
+[node name="PlayerHand" parent="." unique_id=1190988197 instance=ExtResource("3_lquwl")]
+layout_mode = 1

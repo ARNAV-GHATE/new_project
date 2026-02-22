@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://b4rhvpyjbbobn"]
+
+[ext_resource type="Texture2D" uid="uid://dj0ww2t0lbksg" path="res://Sprites/icon.svg" id="1_mstxf"]
+[ext_resource type="Script" uid="uid://dpdawfwe3mkp" path="res://ability.gd" id="2_jw0bu"]
+
+[resource]
+script = ExtResource("2_jw0bu")
+ability_name = "Take That!"
+ability_desc = "Stick it to 'em"
+difficulty_desc = "EZ"
+icon = ExtResource("1_mstxf")
+jutsu = [false, "fuck", false, "you"]
+score_per_letter = 0.5
+score_per_word = 1.0
+score_per_jutsu = 5.0
+penalty_per_mistake = 1.0
+penalty_per_failure = 7.0
+metadata/_custom_type_script = "uid://dpdawfwe3mkp"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://dusbw25eoe1l2"]
+
+[ext_resource type="Texture2D" uid="uid://dj0ww2t0lbksg" path="res://Sprites/icon.svg" id="1_fn4ir"]
+[ext_resource type="Script" uid="uid://dpdawfwe3mkp" path="res://ability.gd" id="2_dplln"]
+
+[resource]
+script = ExtResource("2_dplln")
+ability_name = "Your Mom"
+ability_desc = "A devastating blow to the ego"
+icon = ExtResource("1_fn4ir")
+jutsu = [false, "your", true, "mom"]
+score_per_letter = 4.0
+score_per_word = 1.0
+score_per_jutsu = 5.0
+penalty_per_mistake = 1.0
+penalty_per_failure = 7.0
+metadata/_custom_type_script = "uid://dpdawfwe3mkp"

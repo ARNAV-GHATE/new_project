@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://382d5jeu1mwv"]
+
+[ext_resource type="Script" uid="uid://b3lp12l0wmn36" path="res://ability_panel.gd" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bk3rattkme5ke" path="res://square-rounded-512-4004322242.png" id="3_h2yge"]
+
+[sub_resource type="GDScript" id="GDScript_h2yge"]
+script/source = "extends Control
+class_name GameManager
+
+@export var confidence_max = 100
+@onready var confidence = confidence_max / 2
+@export var typer: Typer
+@export var player_hand: Control
+@export var confidence_bar: ProgressBar
+var multiplier: float = 1.0
+
+func _ready() -> void:
+	typer.game_master = self
+	confidence_bar.max_value = confidence_max
+	confidence_bar.value = confidence
+	
+func change_confidence(amount):
+	confidence += amount
+	confidence_bar.value = confidence
+	#print(confidence)
+"
+
+[sub_resource type="GDScript" id="GDScript_1bvp3"]
+script/source = "extends Node
+class_name Typer
+
+var active = true
+@export var jutsu : Array = [false, \"gay\"]
+var current_letter_index : int = 0
+var jutsu_index : int = 0
+var move_jutsu_index = false
+var hold = false
+
+@export_category(\"Time\")
+@export var display_timer: Label
+@export var time_per_letter: float = 1
+@onready var timer : float = time_per_letter
+@export var time_between_words = 1.0
+
+@export_category(\"Score\")
+@export var score_per_letter: float
+@export var score_per_word: float
+@export var score_per_jutsu: float
+
+@export var penalty_per_mistake: float
+@export var penalty_per_failure: float
+@export var max_mistakes: int
+
+var success = true
+
+@export var display_text: Label
+
+
+var game_master: GameMaster
+var just_pressed = false
+
+func _ready() -> void:
+	KeyboardInput.pressed.connect(just_pressed_true)
+	
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+
+	
+	if Input.is_action_just_pressed(\"ui_accept\"):
+		active = true
+	
+	if active:
+		if typeof(jutsu[jutsu_index]) == TYPE_BOOL:
+			print(\"yay!\")
+			hold = jutsu[jutsu_index]
+			jutsu_index += 1
+			current_letter_index = 0
+			if hold:
+				timer = time_per_letter * 3
+			else:
+				timer = time_per_letter
+			return
+			
+		timer -= delta
+		display_timer.text = str(snapped(timer, 0.01))
+		
+		
+		
+		var next_letter = jutsu[jutsu_index][current_letter_index]
+		
+		if timer <= 0:
+			
+			success = false	
+			
+			complete_move()
+			return
+		
+		#print(next_letter)
+		
+		if hold:
+			display_text.text = jutsu[jutsu_index]
+			var can_move = true
+			for i in len(jutsu[jutsu_index]):
+				if !KeyboardInput.letters[jutsu[jutsu_index][i].to_upper()]:
+					can_move = false
+			if can_move:
+				move_jutsu_index = true
+				
+		else:
+			
+			for letter in KeyboardInput.alphabet:
+				if KeyboardInput.letters[letter] and letter != next_letter and just_pressed:
+					
+					game_master.change_confidence(-penalty_per_mistake)
+					
+			display_text.text = next_letter
+			
+			if KeyboardInput.letters[next_letter.to_upper()] and just_pressed:
+				
+				game_master.change_confidence(score_per_letter)
+				
+				if current_letter_index < len(jutsu[jutsu_index]) - 1:
+					current_letter_index += 1
+					timer = time_per_letter
+				else:
+					move_jutsu_index = true
+					
+				
+					
+		if move_jutsu_index:
+				if jutsu_index == len(jutsu) - 1:
+					complete_move()
+					return
+			
+				if jutsu[jutsu_index + 2] and move_jutsu_index:
+					if KeyboardInput.letters[jutsu[jutsu_index + 2][0].to_upper()] == false:
+						
+						game_master.change_confidence(score_per_word)
+						jutsu_index += 1
+						print(\"moving jutsu\")
+						current_letter_index = 0
+						move_jutsu_index = false
+	just_pressed = false		
+			
+func complete_move():
+	if success:
+		game_master.change_confidence(score_per_jutsu)
+	else:
+		game_master.change_confidence(-penalty_per_failure)
+	print(\"good job\")
+	current_letter_index = 0
+	jutsu_index = 0
+	move_jutsu_index = false
+	active = false
+	display_text.text = \"\"
+	display_timer.text = \"\"
+	
+func just_pressed_true():
+	just_pressed = true
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_0xm2m"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_ig7tw"]
+font_size = 60
+
+[node name="GameMaster" type="Control" unique_id=1728959123 node_paths=PackedStringArray("typer", "confidence_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_h2yge")
+confidence_max = null
+typer = NodePath("Typer")
+confidence_bar = NodePath("ConfidenceBar")
+
+[node name="Typer" type="Control" parent="." unique_id=1799275186 node_paths=PackedStringArray("display_timer", "display_text")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_1bvp3")
+jutsu = [false, "fortnite", false, "balls", false, "im", true, "GAY"]
+display_timer = NodePath("Timer")
+time_per_letter = 2.0
+score_per_letter = 0.5
+score_per_word = 2.0
+score_per_jutsu = 5.0
+penalty_per_mistake = 1.0
+penalty_per_failure = 10.0
+max_mistakes = 3
+display_text = NodePath("Letters")
+
+[node name="Timer" type="Label" parent="Typer" unique_id=1001640238]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.0
+offset_right = 89.0
+offset_bottom = 158.0
+grow_horizontal = 2
+text = "1"
+label_settings = SubResource("LabelSettings_0xm2m")
+vertical_alignment = 1
+
+[node name="Letters" type="Label" parent="Typer" unique_id=175019955]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "A"
+label_settings = SubResource("LabelSettings_ig7tw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfidenceBar" type="ProgressBar" parent="." unique_id=936182303]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+show_percentage = false
+
+[node name="PlayerHand" type="Control" parent="." unique_id=1559891039]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -161.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerHand" unique_id=210711295]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Ability1" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=1546631625]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_h2yge")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+script = ExtResource("2_0xm2m")
+
+[node name="Name" type="Label" parent="PlayerHand/HBoxContainer/Ability1" unique_id=153729561]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.32500002
+anchor_bottom = 0.143
+offset_right = 0.17499542
+offset_bottom = -0.023000717
+text = "Ability name"
+
+[node name="Ability2" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=113435532]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_h2yge")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+
+[node name="Ability3" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=128554117]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_h2yge")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)

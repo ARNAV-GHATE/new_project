@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://b1wo7qwsndhly"]
+
+[ext_resource type="Texture2D" uid="uid://dj0ww2t0lbksg" path="res://Sprites/icon.svg" id="1_5fr3q"]
+[ext_resource type="Script" uid="uid://dpdawfwe3mkp" path="res://ability.gd" id="2_qbaqk"]
+
+[resource]
+script = ExtResource("2_qbaqk")
+ability_name = "Wambo Slam"
+ability_desc = "Do you really wanna go this far?"
+difficulty_desc = "Way hard"
+icon = ExtResource("1_5fr3q")
+jutsu = [false, "I", true, "use", true, "my", false, "super", false, "wambo", true, "SLAM"]
+score_per_letter = 1.5
+score_per_word = 1.0
+score_per_jutsu = 10.0
+penalty_per_mistake = 7.0
+penalty_per_failure = 20.0
+metadata/_custom_type_script = "uid://dpdawfwe3mkp"

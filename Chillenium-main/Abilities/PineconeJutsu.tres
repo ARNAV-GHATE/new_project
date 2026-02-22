@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://crhapecpqjwtg"]
+
+[ext_resource type="Texture2D" uid="uid://dj0ww2t0lbksg" path="res://Sprites/icon.svg" id="1_osol6"]
+[ext_resource type="Script" uid="uid://dpdawfwe3mkp" path="res://ability.gd" id="2_memnu"]
+
+[resource]
+script = ExtResource("2_memnu")
+ability_name = "MUNGUS BLAST"
+ability_desc = "Do you really wanna go this far?"
+icon = ExtResource("1_osol6")
+jutsu = [true, "FEEL", true, "THE", false, "MUNGUS", false, "BLAST"]
+score_per_letter = 1.0
+score_per_word = 1.0
+penalty_per_mistake = 5.0
+penalty_per_failure = 50.0
+metadata/_custom_type_script = "uid://dpdawfwe3mkp"

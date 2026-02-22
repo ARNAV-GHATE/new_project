@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dav7euvxhcgr5"]
+
+[ext_resource type="Texture2D" uid="uid://bk3rattkme5ke" path="res://square-rounded-512-4004322242.png" id="1_c7rxw"]
+[ext_resource type="Script" uid="uid://b3lp12l0wmn36" path="res://ability_panel.gd" id="2_c0epd"]
+
+[node name="PlayerHand" type="Control" unique_id=1190988197]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -161.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2131968301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Ability1" type="NinePatchRect" parent="HBoxContainer" unique_id=1735966061 node_paths=PackedStringArray("name_lable", "description_label")]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_c7rxw")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+script = ExtResource("2_c0epd")
+name_lable = NodePath("Name")
+description_label = NodePath("Description")
+
+[node name="Name" type="Label" parent="HBoxContainer/Ability1" unique_id=948346570]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.32500002
+anchor_bottom = 0.143
+offset_right = 0.17499542
+offset_bottom = -0.023000717
+text = "Ability name"
+
+[node name="Description" type="Label" parent="HBoxContainer/Ability1" unique_id=254632685]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.19900002
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.039001465
+grow_horizontal = 2
+grow_vertical = 2
+text = "Description"
+
+[node name="Ability2" type="NinePatchRect" parent="HBoxContainer" unique_id=1853130737]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_c7rxw")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+
+[node name="Ability3" type="NinePatchRect" parent="HBoxContainer" unique_id=830739422]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_c7rxw")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)

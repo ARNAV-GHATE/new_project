@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://n6dnglehl8kx"]
+
+[ext_resource type="Texture2D" uid="uid://bk3rattkme5ke" path="res://square-rounded-512-4004322242.png" id="1_mrd66"]
+[ext_resource type="Script" uid="uid://b3lp12l0wmn36" path="res://ability_panel.gd" id="2_w86k5"]
+[ext_resource type="Resource" uid="uid://cw62y221tm7on" path="res://Abilities/IDareYou.tres" id="3_h8h5k"]
+
+[node name="Ability1" type="NinePatchRect" unique_id=720007279 node_paths=PackedStringArray("name_lable", "description_label", "difficulty_label")]
+size_flags_horizontal = 3
+mouse_filter = 0
+texture = ExtResource("1_mrd66")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+script = ExtResource("2_w86k5")
+name_lable = NodePath("Name")
+description_label = NodePath("Description")
+difficulty_label = NodePath("Difficulty")
+ability_name = "hello"
+description = "sf"
+ability = ExtResource("3_h8h5k")
+
+[node name="Name" type="Label" parent="." unique_id=1858546408]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.32500002
+anchor_bottom = 0.143
+offset_left = 10.0
+offset_right = 53.174995
+offset_bottom = -0.023000717
+text = "Ability name"
+
+[node name="Description" type="Label" parent="." unique_id=1665206435]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.19900002
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -0.039001465
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Description"
+
+[node name="Difficulty" type="Label" parent="." unique_id=1429628770]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Difficulty"
+horizontal_alignment = 2

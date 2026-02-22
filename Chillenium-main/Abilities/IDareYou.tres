@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://cw62y221tm7on"]
+
+[ext_resource type="Texture2D" uid="uid://dj0ww2t0lbksg" path="res://Sprites/icon.svg" id="1_fn4ir"]
+[ext_resource type="Script" uid="uid://dpdawfwe3mkp" path="res://ability.gd" id="2_dplln"]
+
+[resource]
+script = ExtResource("2_dplln")
+ability_name = "I Dare You!!"
+ability_desc = "Challenge Their Ego"
+icon = ExtResource("1_fn4ir")
+jutsu = [false, "Lick", false, "that", true, "pole"]
+score_per_letter = 0.5
+score_per_word = 1.0
+score_per_jutsu = 4.0
+penalty_per_mistake = 1.0
+penalty_per_failure = 15.0
+metadata/_custom_type_script = "uid://dpdawfwe3mkp"

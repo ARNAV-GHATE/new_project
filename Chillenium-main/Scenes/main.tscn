@@ -1,0 +1,537 @@
+[gd_scene format=3 uid="uid://382d5jeu1mwv"]
+
+[ext_resource type="Script" uid="uid://k3nurw48ibrw" path="res://Scripts/game_master.gd" id="1_21xkr"]
+[ext_resource type="Script" uid="uid://dwvws6owyncnl" path="res://Scripts/typer.gd" id="2_6bp64"]
+[ext_resource type="Texture2D" uid="uid://dj0ww2t0lbksg" path="res://Sprites/icon.svg" id="2_344ge"]
+[ext_resource type="Script" uid="uid://c7ecoppguo2qu" path="res://Scripts/player_hand.gd" id="3_344ge"]
+[ext_resource type="AudioStream" uid="uid://bgd4hqr6h5cvp" path="res://Sound/box-crash-106687.mp3" id="4_344ge"]
+[ext_resource type="Texture2D" uid="uid://bk3rattkme5ke" path="res://square-rounded-512-4004322242.png" id="4_ynf5e"]
+[ext_resource type="Script" uid="uid://b3lp12l0wmn36" path="res://ability_panel.gd" id="5_hptm8"]
+[ext_resource type="Resource" uid="uid://cw62y221tm7on" path="res://Abilities/IDareYou.tres" id="6_d1ilt"]
+[ext_resource type="AudioStream" uid="uid://dtbq2crd2hym4" path="res://Sound/please-calm-my-mind-125566.mp3" id="9_ynf5e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_timer"]
+font_size = 52
+font_color = Color(0.9, 0.7, 0.3, 1.0)
+shadow_color = Color(0.8, 0.4, 0.0, 0.6)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+outline_size = 2
+outline_color = Color(0.4, 0.2, 0.0, 0.8)
+
+[sub_resource type="LabelSettings" id="LabelSettings_letters"]
+font_size = 96
+font_color = Color(0.95, 0.88, 1.0, 1.0)
+shadow_color = Color(0.6, 0.1, 0.9, 0.9)
+shadow_size = 18
+shadow_offset = Vector2(0, 4)
+outline_size = 4
+outline_color = Color(0.3, 0.0, 0.6, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_confbar_bg"]
+bg_color = Color(0.08, 0.04, 0.18, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.2, 0.7, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_confbar_fill"]
+bg_color = Color(0.55, 0.15, 0.95, 1.0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.7, 0.3, 1.0, 0.6)
+shadow_size = 6
+
+[sub_resource type="Theme" id="Theme_confbar"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_confbar_bg")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_confbar_fill")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_bg"]
+bg_color = Color(0.05, 0.02, 0.14, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.25, 0.85, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.4, 0.1, 0.8, 0.4)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_name"]
+font_size = 18
+font_color = Color(0.85, 0.65, 1.0, 1.0)
+outline_size = 1
+outline_color = Color(0.3, 0.0, 0.5, 0.7)
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_desc"]
+font_size = 15
+font_color = Color(0.75, 0.68, 0.85, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_diff"]
+font_size = 13
+font_color = Color(0.6, 0.4, 0.9, 0.7)
+
+[sub_resource type="LabelSettings" id="LabelSettings_combatant"]
+font_size = 20
+font_color = Color(0.9, 0.78, 1.0, 0.85)
+outline_size = 1
+outline_color = Color(0.2, 0.0, 0.4, 0.7)
+
+[node name="GameMaster" type="Control" unique_id=1728959123 node_paths=PackedStringArray("typer", "player_hand", "confidence_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_21xkr")
+confidence_max = 300
+typer = NodePath("Typer")
+player_hand = NodePath("PlayerHand")
+confidence_bar = NodePath("ConfidenceBar")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.01, 0.08, 1.0)
+
+[node name="BGGlowLeft" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -300.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 800.0
+color = Color(0.2, 0.04, 0.45, 0.1)
+
+[node name="BGGlowRight" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 50.0
+offset_right = 1500.0
+offset_bottom = 750.0
+color = Color(0.05, 0.12, 0.35, 0.09)
+
+[node name="ArenaLine" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.75
+anchor_right = 1.0
+anchor_bottom = 0.752
+grow_horizontal = 2
+color = Color(0.5, 0.2, 0.8, 0.25)
+
+[node name="ConfidenceBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 46.0
+grow_horizontal = 2
+theme = SubResource("Theme_confbar")
+show_percentage = false
+
+[node name="ConfidenceLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.5, 1.0, 0.5)
+theme_override_font_sizes/font_size = 11
+text = "CONFIDENCE"
+horizontal_alignment = 1
+
+[node name="Typer" type="Control" parent="." unique_id=1526118102 node_paths=PackedStringArray("display_timer", "display_text")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("2_6bp64")
+display_timer = NodePath("Timer")
+display_text = NodePath("Letters")
+typing_sound = ExtResource("4_344ge")
+
+[node name="Timer" type="Label" parent="Typer" unique_id=1359924136]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 60.0
+offset_right = 60.0
+offset_bottom = 130.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_timer")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Letters" type="Label" parent="Typer" unique_id=1747437235]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.25
+anchor_right = 0.85
+anchor_bottom = 0.68
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_letters")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Typer/Letters" unique_id=1256054740]
+emitting = false
+amount = 32
+lifetime = 1.2
+speed_scale = 1.5
+spread = 120.0
+gravity = Vector2(0, -80)
+initial_velocity_min = 60.0
+initial_velocity_max = 140.0
+color = Color(0.8, 0.4, 1.0, 1.0)
+
+[node name="Tyler" type="TextureRect" parent="." unique_id=1852059790]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.80300003
+anchor_top = 0.28
+anchor_right = 0.9620001
+anchor_bottom = 0.73
+offset_left = -0.056030273
+offset_top = 0.27198792
+offset_right = -0.2241211
+offset_bottom = -1.0000305
+texture = ExtResource("2_344ge")
+modulate = Color(0.85, 0.65, 1.0, 1.0)
+
+[node name="TylerName" type="Label" parent="Tyler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.1
+label_settings = SubResource("LabelSettings_combatant")
+text = "TYLER"
+horizontal_alignment = 1
+
+[node name="Spencer" type="TextureRect" parent="." unique_id=1030544162]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.056
+anchor_top = 0.28
+anchor_right = 0.215
+anchor_bottom = 0.73
+offset_left = 0.48799896
+offset_top = -0.024017334
+offset_right = 0.31999207
+offset_bottom = -3.0517578e-05
+texture = ExtResource("2_344ge")
+modulate = Color(0.65, 0.85, 1.0, 1.0)
+
+[node name="SpencerName" type="Label" parent="Spencer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.1
+label_settings = SubResource("LabelSettings_combatant")
+text = "SPENCER"
+horizontal_alignment = 1
+
+[node name="PlayerHand" type="Control" parent="." unique_id=1190988197]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -172.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_344ge")
+
+[node name="HandBg" type="ColorRect" parent="PlayerHand"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.01, 0.12, 0.85)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerHand" unique_id=2131968301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Ability1" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=161921486 node_paths=PackedStringArray("name_lable", "description_label", "difficulty_label")]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+texture = ExtResource("4_ynf5e")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+modulate = Color(0.7, 0.5, 1.0, 1.0)
+script = ExtResource("5_hptm8")
+name_lable = NodePath("Name")
+description_label = NodePath("Description")
+difficulty_label = NodePath("Difficulty")
+ability_name = "hello"
+description = "sf"
+ability = ExtResource("6_d1ilt")
+
+[node name="Name" type="Label" parent="PlayerHand/HBoxContainer/Ability1" unique_id=1525087258]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.22
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -2.0
+label_settings = SubResource("LabelSettings_card_name")
+text = "Ability name"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="PlayerHand/HBoxContainer/Ability1" unique_id=1872080315]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 1.0
+anchor_bottom = 0.82
+offset_left = 10.0
+offset_top = -0.039001465
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_card_desc")
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="PlayerHand/HBoxContainer/Ability1" unique_id=1702047133]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -26.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_card_diff")
+text = "Difficulty"
+horizontal_alignment = 2
+
+[node name="Ability2" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=436100306 node_paths=PackedStringArray("name_lable", "description_label", "difficulty_label")]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+texture = ExtResource("4_ynf5e")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+modulate = Color(0.7, 0.5, 1.0, 1.0)
+script = ExtResource("5_hptm8")
+name_lable = NodePath("Name")
+description_label = NodePath("Description")
+difficulty_label = NodePath("Difficulty")
+ability_name = "hello"
+description = "sf"
+ability = ExtResource("6_d1ilt")
+
+[node name="Name" type="Label" parent="PlayerHand/HBoxContainer/Ability2" unique_id=1155360044]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.22
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -2.0
+label_settings = SubResource("LabelSettings_card_name")
+text = "Ability name"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="PlayerHand/HBoxContainer/Ability2" unique_id=696812423]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 1.0
+anchor_bottom = 0.82
+offset_left = 10.0
+offset_top = -0.039001465
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_card_desc")
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="PlayerHand/HBoxContainer/Ability2" unique_id=2133106434]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -26.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_card_diff")
+text = "Difficulty"
+horizontal_alignment = 2
+
+[node name="Ability3" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=858967825 node_paths=PackedStringArray("name_lable", "description_label", "difficulty_label")]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+texture = ExtResource("4_ynf5e")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+modulate = Color(0.7, 0.5, 1.0, 1.0)
+script = ExtResource("5_hptm8")
+name_lable = NodePath("Name")
+description_label = NodePath("Description")
+difficulty_label = NodePath("Difficulty")
+ability_name = "hello"
+description = "sf"
+ability = ExtResource("6_d1ilt")
+
+[node name="Name" type="Label" parent="PlayerHand/HBoxContainer/Ability3" unique_id=705805002]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.22
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -2.0
+label_settings = SubResource("LabelSettings_card_name")
+text = "Ability name"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="PlayerHand/HBoxContainer/Ability3" unique_id=992490720]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 1.0
+anchor_bottom = 0.82
+offset_left = 10.0
+offset_top = -0.039001465
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_card_desc")
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="PlayerHand/HBoxContainer/Ability3" unique_id=1604991343]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -26.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_card_diff")
+text = "Difficulty"
+horizontal_alignment = 2
+
+[node name="Ability4" type="NinePatchRect" parent="PlayerHand/HBoxContainer" unique_id=1289236329 node_paths=PackedStringArray("name_lable", "description_label", "difficulty_label")]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+texture = ExtResource("4_ynf5e")
+region_rect = Rect2(52.985504, 41.989605, 399.2113, 401.16342)
+modulate = Color(0.7, 0.5, 1.0, 1.0)
+script = ExtResource("5_hptm8")
+name_lable = NodePath("Name")
+description_label = NodePath("Description")
+difficulty_label = NodePath("Difficulty")
+ability_name = "hello"
+description = "sf"
+ability = ExtResource("6_d1ilt")
+
+[node name="Name" type="Label" parent="PlayerHand/HBoxContainer/Ability4" unique_id=436796103]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.22
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -2.0
+label_settings = SubResource("LabelSettings_card_name")
+text = "Ability name"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="PlayerHand/HBoxContainer/Ability4" unique_id=1570158426]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 1.0
+anchor_bottom = 0.82
+offset_left = 10.0
+offset_top = -0.039001465
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_card_desc")
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Difficulty" type="Label" parent="PlayerHand/HBoxContainer/Ability4" unique_id=1840518885]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -26.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_card_diff")
+text = "Difficulty"
+horizontal_alignment = 2
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=86888894]
+stream = ExtResource("9_ynf5e")
+volume_db = -5.167
+autoplay = true
